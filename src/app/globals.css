@@ -1,26 +1,426 @@
 @import "tailwindcss";
 
+/* ─── Light theme (default) ─── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafafa;
+  --foreground: #1a1a1a;
+  --card: #ffffff;
+  --card-elevated: #f7f6f3;
+  --border: #e2dfd7;
+  --border-subtle: #ece9e1;
+  --accent: #0891a2;
+  --accent-dim: #0e7490;
+  --accent-soft: rgba(8, 145, 162, 0.08);
+  --accent-glow: rgba(8, 145, 162, 0.06);
+  --muted: #5c5c5c;
+  --muted-soft: #9a9a9a;
+  --terminal-bg: #1c1917;
+  --terminal-border: #2c2a27;
+  --terminal-chrome: #262420;
+  --timeline-line: #d4d0c8;
+  --phase-bg: #f0ede5;
+  --scrollbar-track: #f0ede5;
+  --scrollbar-thumb: #c8c4ba;
+  --scrollbar-hover: #a8a49a;
+  --hero-gradient-1: rgba(8, 145, 162, 0.05);
+  --hero-gradient-2: rgba(160, 140, 100, 0.04);
+  --paper-texture: rgba(0, 0, 0, 0.018);
+  --highlight-bg: #fef9e7;
+  --skill-cmd-bg: rgba(8, 145, 162, 0.06);
+  --nav-bg: rgba(250, 250, 250, 0.85);
+  --timeline-node: #0891a2;
+  --timeline-node-ring: rgba(8, 145, 162, 0.15);
+  --phase-label: #0e7490;
+  --rule-color: #ddd8ce;
+  --stat-value: #1a1a1a;
+  --footer-bg: #f4f2ee;
+}
+
+/* ─── Dark theme ─── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ececec;
+    --card: #141412;
+    --card-elevated: #1a1917;
+    --border: #2a2824;
+    --border-subtle: #222018;
+    --accent: #06b6d4;
+    --accent-dim: #0891b2;
+    --accent-soft: rgba(6, 182, 212, 0.1);
+    --accent-glow: rgba(6, 182, 212, 0.05);
+    --muted: #a1a1aa;
+    --muted-soft: #6b6b73;
+    --terminal-bg: #0c0c0a;
+    --terminal-border: #1e1c18;
+    --terminal-chrome: #181614;
+    --timeline-line: #2a2824;
+    --phase-bg: #161412;
+    --scrollbar-track: #0a0a0a;
+    --scrollbar-thumb: #333;
+    --scrollbar-hover: #555;
+    --hero-gradient-1: rgba(6, 182, 212, 0.04);
+    --hero-gradient-2: rgba(160, 140, 100, 0.03);
+    --paper-texture: rgba(255, 255, 255, 0.015);
+    --highlight-bg: rgba(254, 249, 231, 0.03);
+    --skill-cmd-bg: rgba(6, 182, 212, 0.08);
+    --nav-bg: rgba(10, 10, 10, 0.85);
+    --timeline-node: #06b6d4;
+    --timeline-node-ring: rgba(6, 182, 212, 0.15);
+    --phase-label: #22d3ee;
+    --rule-color: #2a2824;
+    --stat-value: #ececec;
+    --footer-bg: #111110;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-card-elevated: var(--card-elevated);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-accent-soft: var(--accent-soft);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-border: var(--terminal-border);
+  --color-terminal-chrome: var(--terminal-chrome);
+  --color-timeline-line: var(--timeline-line);
+  --color-phase-bg: var(--phase-bg);
+  --color-highlight-bg: var(--highlight-bg);
+  --color-skill-cmd-bg: var(--skill-cmd-bg);
+  --color-nav-bg: var(--nav-bg);
+  --color-timeline-node: var(--timeline-node);
+  --color-timeline-node-ring: var(--timeline-node-ring);
+  --color-phase-label: var(--phase-label);
+  --color-rule: var(--rule-color);
+  --color-stat-value: var(--stat-value);
+  --color-footer-bg: var(--footer-bg);
+  --font-sans: var(--font-source);
+  --font-display: var(--font-bitter);
+  --font-mono: var(--font-jetbrains);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-source), "Georgia", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Custom scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ─── Selection ─── */
+::selection {
+  background: var(--accent-soft);
+  color: var(--foreground);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   ANIMATIONS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes growWidth {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+@keyframes pulseNode {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--timeline-node-ring);
+  }
+  50% {
+    box-shadow: 0 0 0 8px transparent;
+  }
+}
+
+@keyframes drawStroke {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.terminal-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* ─── Stagger children ─── */
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 70ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 140ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 210ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 280ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 350ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 420ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 490ms; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BACKGROUNDS & TEXTURES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* Paper / manuscript texture */
+.paper-texture {
+  background-image:
+    radial-gradient(ellipse at 15% 40%, var(--hero-gradient-1), transparent 55%),
+    radial-gradient(ellipse at 80% 20%, var(--hero-gradient-2), transparent 50%);
+}
+
+/* Dot-grid like a lab notebook */
+.dot-grid {
+  background-image: radial-gradient(var(--paper-texture) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Ruled lines like manuscript paper */
+.ruled-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    var(--rule-color) 31px,
+    var(--rule-color) 32px
+  );
+  background-position: 0 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ruled-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(255, 255, 255, 0.04) 31px,
+      rgba(255, 255, 255, 0.04) 32px
+    );
+  }
+}
+
+/* Citation network background */
+.citation-net {
+  background-image:
+    radial-gradient(circle at 12% 30%, var(--accent-glow) 2px, transparent 2px),
+    radial-gradient(circle at 88% 70%, var(--accent-glow) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 50%, var(--accent-glow) 1px, transparent 1px),
+    radial-gradient(circle at 30% 80%, var(--accent-glow) 1px, transparent 1px),
+    radial-gradient(circle at 75% 25%, var(--accent-glow) 1.5px, transparent 1.5px);
+  background-size: 300px 300px;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COMPONENT STYLES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* Section rule / divider */
+.section-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border) 20%,
+    var(--border) 80%,
+    transparent
+  );
+}
+
+/* Terminal glow */
+.terminal-glow {
+  box-shadow:
+    0 24px 80px -12px rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--terminal-border);
+}
+
+/* Phase card (timeline) */
+.phase-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+.phase-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px -8px var(--accent-glow);
+  border-color: var(--accent);
+}
+
+/* Skill card */
+.skill-card {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
+}
+
+/* Feature card */
+.feature-card {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  box-shadow: 0 8px 32px -8px var(--accent-glow);
+}
+
+/* Accent button glow */
+.btn-accent {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-accent:hover {
+  box-shadow: 0 4px 20px -4px var(--accent-glow);
+}
+
+/* Timeline horizontal connector */
+.timeline-h-line {
+  position: relative;
+}
+.timeline-h-line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, var(--timeline-line), transparent);
+  transform: translateY(-50%);
+}
+.timeline-h-line:last-child::after {
+  display: none;
+}
+
+/* Lifecycle node */
+.lifecycle-node {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lifecycle-node:hover {
+  transform: scale(1.08);
+}
+.lifecycle-node:hover .lifecycle-dot {
+  animation: pulseNode 1.5s ease infinite;
+}
+
+/* Number badge for steps */
+.step-number {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Nav blur */
+.nav-blur {
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+}
+
+/* Margin mark (like a red margin line on manuscript paper) */
+.margin-mark {
+  position: relative;
+}
+.margin-mark::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: 0.6;
 }
